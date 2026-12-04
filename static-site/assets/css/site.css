@@ -40,6 +40,10 @@ a:hover {
 }
 
 header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     padding: 16px 32px;
@@ -47,9 +51,16 @@ header {
 
 nav {
     display: flex;
+    align-items: center;
     gap: 24px;
-    max-width: 1500px;
-    margin: auto;
+    flex-wrap: wrap;
+    margin: 0;
+}
+
+.last-generated {
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
 }
 
 nav a {
@@ -191,11 +202,15 @@ td.numeric {
 @media (max-width: 700px) {
     header {
         padding: 14px 18px;
+        flex-wrap: wrap;
     }
 
     nav {
-        flex-wrap: wrap;
         gap: 14px;
+    }
+
+    .last-generated {
+        width: 100%;
     }
 
     main {
@@ -210,6 +225,32 @@ td.numeric {
     th, td {
         padding: 9px 11px;
     }
+
+    .economy-matrix {
+        width: max-content;
+        min-width: 100%;
+        table-layout: fixed;
+    }
+
+    .economy-matrix th,
+    .economy-matrix td {
+        width: 105px;
+        min-width: 105px;
+        max-width: 105px;
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+
+    .economy-matrix th:first-child,
+    .economy-matrix td:first-child {
+        width: 125px;
+        min-width: 125px;
+        max-width: 125px;
+    }
+
+    .economy-matrix .ratio {
+        font-size: 11px;
+    }
 }
 
 main:has(.economies-page) {
@@ -219,41 +260,58 @@ main:has(.economies-page) {
     margin: 24px auto;
 }
 
+.table-wrapper {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 20px 0 32px;
+}
+
 .economy-matrix {
     width: 100%;
     table-layout: fixed;
-    white-space: normal;
+    border-collapse: collapse;
     font-size: 13px;
 }
 
 .economy-matrix th,
 .economy-matrix td {
-    padding: 7px 5px;
-    overflow-wrap: anywhere;
+    box-sizing: border-box;
+    padding: 8px 5px;
+    border: 1px solid var(--border);
+    text-align: center;
+    vertical-align: middle;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
+    hyphens: none;
 }
 
 .economy-matrix th {
-    text-align: center;
-    vertical-align: middle;
-    line-height: 1.25;
+    line-height: 1.35;
 }
 
 .economy-matrix th:first-child,
 .economy-matrix td:first-child {
     width: 150px;
     text-align: left;
+}
+
+.economy-matrix td:first-child {
+    font-weight: 600;
     white-space: nowrap;
 }
 
-.economy-matrix td {
-    text-align: center;
-    min-width: 0;
-}
-
 .economy-matrix .ratio {
-    line-height: 1.35;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.4;
     font-size: 12px;
 }
+
 
 .dt-container {
     width: 100%;
