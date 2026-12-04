@@ -1,4 +1,4 @@
-name: Build and deploy
+name: Scrape, generate and deploy
 
 env:
   HUGO_VERSION: 0.171.0
@@ -8,6 +8,8 @@ on:
   push:
     branches:
       - main
+  schedule:
+    - cron: '0 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -22,7 +24,7 @@ concurrency:
 defaults:
   run:
     shell: bash
-    working-directory: static-site
+
 
 jobs:
   build:
@@ -50,6 +52,23 @@ jobs:
           go-version: ${{ env.GO_VERSION }}
           cache: false
 
+      - name: Download scraper build dependencies
+        working-directory: scraper/src
+        run: go mod download
+
+      - name: Build scraper binary
+        working-directory: scraper/src
+        env:
+          GOOS: linux
+          GOARCH: amd64
+          CGO_ENABLED: 0
+        run: go build -ldflags="-s -w" -o ../scraper .
+
+      - name: Scrape data
+        env:
+          DATA_DIR: scraper/data
+        run: scraper/scraper
+
       - name: Install Hugo
         run: |
           echo "Installing Hugo ${HUGO_VERSION}..."
@@ -71,7 +90,8 @@ jobs:
           key: hugo-${{ github.run_id }}
           restore-keys: hugo-
 
-      - name: Build
+      - name: Build html
+        working-directory: static-site
         run: |
           echo "Building the project..."
           hugo build \

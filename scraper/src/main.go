@@ -1,10 +1,12 @@
 package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"log"
 	"os"
+	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
@@ -15,11 +17,14 @@ import (
 )
 
 const (
-	baseURL         = "https://cdb.sotl.org.uk"
-	effectsURL      = baseURL + "/effects"
-	economiesFile   = "/data/economies.json"
-	commoditiesFile = "/data/commodities.json"
+	baseURL    = "https://cdb.sotl.org.uk"
+	effectsURL = baseURL + "/effects"
+
+	economiesFile   = "economies.json"
+	commoditiesFile = "commodities.json"
 )
+
+var dataDir = envString("DATA_DIR", "/data")
 
 type EconomyEffect struct {
 	Tonnage float64 `json:"tonnage"`
@@ -464,20 +469,53 @@ func cleanText(value string) string {
 }
 
 func saveJSON(filename string, data any) error {
-	file, err := os.Create(filename)
-
-	if err != nil {
-		return fmt.Errorf("create %s: %w", filename, err)
+	if err := os.MkdirAll(dataDir, 0755); err != nil {
+		return fmt.Errorf("create data directory: %w", err)
 	}
 
-	defer file.Close()
+	output, err := json.MarshalIndent(data, "", "  ")
+	if err != nil {
+		return fmt.Errorf("marshal %s: %w", filename, err)
+	}
 
-	encoder := json.NewEncoder(file)
-	encoder.SetIndent("", "  ")
-	encoder.SetEscapeHTML(false)
+	// Add a trailing newline.
+	output = append(output, '\n')
 
-	if err := encoder.Encode(data); err != nil {
-		return fmt.Errorf("encode %s: %w", filename, err)
+	filePath := filepath.Join(dataDir, filename)
+
+	// Read existing file before overwriting it.
+	previous, err := os.ReadFile(filePath)
+
+	if err != nil && !os.IsNotExist(err) {
+		return fmt.Errorf("read existing %s: %w", filename, err)
+	}
+
+	hasPrevious := err == nil
+
+	if hasPrevious {
+		// Back up the existing file.
+		backupPath := filepath.Join(dataDir, "prev_"+filename)
+
+		if err := os.WriteFile(backupPath, previous, 0644); err != nil {
+			return fmt.Errorf("backup %s: %w", filename, err)
+		}
+	}
+
+	// Save freshly generated JSON.
+	if err := os.WriteFile(filePath, output, 0644); err != nil {
+		return fmt.Errorf("save %s: %w", filename, err)
+	}
+
+	// Report whether the contents changed.
+	switch {
+	case !hasPrevious:
+		fmt.Printf("%s: created (no previous version)\n", filename)
+
+	case bytes.Equal(previous, output):
+		fmt.Printf("%s: no changes detected\n", filename)
+
+	default:
+		fmt.Printf("%s: changes detected\n", filename)
 	}
 
 	return nil
@@ -489,4 +527,14 @@ func rawText(selection *goquery.Selection) string {
 	clone.Find("span, img, svg, i").Remove()
 
 	return cleanText(clone.Text())
+}
+
+func envString(key string, fallback string) string {
+	value := os.Getenv(key)
+
+	if value == "" {
+		return fallback
+	}
+
+	return value
 }
