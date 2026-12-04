@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{{ .Title }} | {{ site.Title }}</title>
+
+    {{ $css := resources.Get "css/site.css" | minify | fingerprint }}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+
+    {{ $js := resources.Get "js/datatables-init.js" | minify | fingerprint }}
+    <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+
+    {{ $js := resources.Get "js/commodity-search.js" | minify | fingerprint }}
+    <script defer src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/3.1.6/css/dataTables.dataTables.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="/economies/">Economies</a>
+            <a href="/states/">States</a>
+            <a href="/commodities/">Commodities</a>
+            <a href="https://powersrefcard.github.io/">Powerplay Reference Card</a>
+            
+        </nav>
+    </header>
+
+    <main>
+        {{ block "main" . }}{{ end }}
+    </main>
+
+    <script defer src="https://cdn.datatables.net/3.1.6/js/dataTables.js"></script>
+    <script defer src="{{ "js/datatables-init.js" | relURL }}"></script>
+</body>
+</html>

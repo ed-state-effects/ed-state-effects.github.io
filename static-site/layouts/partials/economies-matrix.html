@@ -1,0 +1,59 @@
+{{ $economies := hugo.Data.economies }}
+
+{{ $states := slice }}
+
+{{ range $economy, $stateData := $economies }}
+    {{ range $state, $effect := $stateData }}
+        {{ if not (in $states $state) }}
+            {{ $states = $states | append $state }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+{{ $states = sort $states }}
+
+<div class="economies-page">
+    <div class="table-wrapper">
+        <table class="economy-matrix">
+            <thead>
+                <tr>
+                    <th>Economy</th>
+                    {{ range $states }}
+                        <th>{{ . }}</th>
+                    {{ end }}
+                </tr>
+            </thead>
+            <tbody>
+                {{ range $economy, $stateData := $economies }}
+                    <tr>
+                        <td>{{ $economy }}</td>
+                        {{ range $states }}
+                            {{ $effect := index $stateData . }}
+                            <td>
+                                {{ with $effect }}
+                                    <div class="ratio">
+                                        <span class="ratio-tonnage">{{ .tonnage }}% T</span>
+                                        <span class="ratio-credits">{{ .credits }}% Cr</span>
+                                    </div>
+                                {{ else }}
+                                    -
+                                {{ end }}
+                            </td>
+                        {{ end }}
+                    </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<h2>States</h2>
+<ul class="link-grid">
+    {{ range $states }}
+        <li>
+            <a href="{{ printf "/states/%s/" (. | urlize) }}">
+                {{ . }}
+            </a>
+        </li>
+    {{ end }}
+</ul>

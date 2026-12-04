@@ -1,0 +1,347 @@
+
+:root {
+    color-scheme: dark;
+    --bg: #11151c;
+    --surface: #1b222d;
+    --surface-hover: #252f3d;
+    --border: #354253;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #60a5fa;
+    --accent-hover: #93c5fd;
+    --green: #4ade80;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 32px;
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+nav a {
+    color: var(--text);
+    font-weight: 600;
+}
+
+main {
+    max-width: 1500px;
+    margin: 32px auto;
+    padding: 0 24px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 20px;
+    margin-top: 50px;
+    text-align: center;
+    color: var(--muted);
+}
+
+h1 {
+    font-size: 30px;
+    margin-bottom: 24px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-top: 36px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin: 20px 0 32px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+thead {
+    background: #252f3d;
+}
+
+th {
+    color: #cbd5e1;
+    font-weight: 600;
+    text-align: left;
+}
+
+th, td {
+    padding: 11px 16px;
+    border: 1px solid var(--border);
+}
+
+tbody tr:nth-child(even) {
+    background: var(--surface);
+}
+
+tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+td {
+    color: var(--text);
+}
+
+td.numeric {
+    text-align: right;
+}
+
+/* Economy matrix */
+
+.economy-matrix th {
+    text-align: center;
+}
+
+.economy-matrix th:first-child {
+    text-align: left;
+}
+
+.economy-matrix td {
+    text-align: center;
+    min-width: 110px;
+}
+
+.economy-matrix td:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+.ratio {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.5;
+}
+
+.ratio-tonnage {
+    color: var(--accent);
+}
+
+.ratio-credits {
+    color: var(--green);
+}
+
+
+.link-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 10px;
+    padding: 0;
+    list-style: none;
+}
+
+.link-grid li {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 14px;
+    transition: background 0.15s;
+}
+
+.link-grid li:hover {
+    background: var(--surface-hover);
+}
+
+.link-grid a {
+    display: block;
+    font-weight: 500;
+}
+
+
+@media (max-width: 700px) {
+    header {
+        padding: 14px 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 14px;
+    }
+
+    main {
+        margin-top: 20px;
+        padding: 0 12px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    th, td {
+        padding: 9px 11px;
+    }
+}
+
+main:has(.economies-page) {
+    max-width: none;
+    width: 100%;
+    padding: 0 20px;
+    margin: 24px auto;
+}
+
+.economy-matrix {
+    width: 100%;
+    table-layout: fixed;
+    white-space: normal;
+    font-size: 13px;
+}
+
+.economy-matrix th,
+.economy-matrix td {
+    padding: 7px 5px;
+    overflow-wrap: anywhere;
+}
+
+.economy-matrix th {
+    text-align: center;
+    vertical-align: middle;
+    line-height: 1.25;
+}
+
+.economy-matrix th:first-child,
+.economy-matrix td:first-child {
+    width: 150px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.economy-matrix td {
+    text-align: center;
+    min-width: 0;
+}
+
+.economy-matrix .ratio {
+    line-height: 1.35;
+    font-size: 12px;
+}
+
+.dt-container {
+    width: 100%;
+    margin: 20px 0 32px;
+    color: var(--text);
+}
+
+.dt-container .dt-search input,
+.dt-container .dt-length select {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 6px 9px;
+}
+
+.dt-container .dt-search input {
+    margin-left: 8px;
+}
+
+.dt-container .dt-length select {
+    margin: 0 6px;
+}
+
+.dt-container .dt-info {
+    color: var(--muted);
+}
+
+.dt-container .dt-paging button {
+    background: var(--surface);
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    margin-left: 3px;
+}
+
+.dt-container .dt-paging button.current {
+    background: var(--accent) !important;
+    color: #11151c !important;
+}
+
+.dt-container .dt-paging button:hover {
+    background: var(--surface-hover) !important;
+}
+
+table.dataTable thead th {
+    background: #252f3d;
+    color: #cbd5e1;
+}
+
+table.dataTable tbody tr {
+    background: var(--bg);
+}
+
+table.dataTable tbody tr:nth-child(even) {
+    background: var(--surface);
+}
+
+table.dataTable tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+@media (max-width: 700px) {
+    .dt-container .dt-layout-row {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+.commodity-search {
+    width: 100%;
+    max-width: 450px;
+    padding: 11px 14px;
+    margin-bottom: 12px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.commodity-search:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+
+.commodity-count {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 16px;
+}
+
+#commodity-list li[hidden] {
+    display: none;
+}

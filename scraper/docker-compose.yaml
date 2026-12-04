@@ -1,0 +1,21 @@
+services:
+
+  scraper:
+
+    build:
+      context: src/
+      dockerfile: Dockerfile
+      args:
+        USER_ID: ${USER_ID:-0}
+        GROUP_ID: ${GROUP_ID:-0}
+    image: cdb-scraper:build
+
+    pull_policy: never
+
+    environment:
+      - "USER=${USER}"
+
+    volumes:
+      - ./data:/data
+      - "/etc/passwd:/etc/passwd:ro"
+      - "/etc/group:/etc/group:ro"

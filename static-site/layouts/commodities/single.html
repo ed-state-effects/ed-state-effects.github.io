@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{ $commodity := index hugo.Data.commodities .Title }}
+
+<h1>{{ .Title }}</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>State</th>
+            <th>Supply Quantity</th>
+            <th>Supply Price</th>
+            <th>Demand Quantity</th>
+            <th>Demand Price</th>
+            <th>Supply Quality</th>
+            <th>Demand Quality</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {{ range $state, $effect := $commodity.effects }}
+        <tr>
+            <td>{{ $state }}</td>
+            <td>{{ $effect.supply_quantity }}</td>
+            <td>{{ $effect.supply_price }}</td>
+            <td>{{ $effect.demand_quantity }}</td>
+            <td>{{ $effect.demand_price }}</td>
+            <td>{{ $effect.calculation_quality.supply }}</td>
+            <td>{{ $effect.calculation_quality.demand }}</td>
+        </tr>
+        {{ end }}
+    </tbody>
+</table>
+{{ end }}

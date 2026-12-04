@@ -1,0 +1,21 @@
+{{ $states := slice }}
+
+{{ range $economy, $stateData := hugo.Data.economies }}
+    {{ range $state, $effect := $stateData }}
+        {{ if not (in $states $state) }}
+            {{ $states = $states | append $state }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+{{ range sort $states }}
+    {{ $name := . }}
+
+    {{ $page := dict
+        "kind" "page"
+        "path" ($name | urlize)
+        "title" $name
+    }}
+
+    {{ $.AddPage $page }}
+{{ end }}

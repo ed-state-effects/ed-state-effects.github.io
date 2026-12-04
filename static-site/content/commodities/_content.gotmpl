@@ -1,0 +1,14 @@
+{{ range $name, $commodity := hugo.Data.commodities }}
+    {{ $slug := $name | urlize }}
+
+    {{ $page := dict
+        "kind" "page"
+        "path" $slug
+        "title" $name
+        "params" (dict
+            "commodity_id" $commodity.id
+        )
+    }}
+
+    {{ $.AddPage $page }}
+{{ end }}

@@ -1,0 +1,62 @@
+{{ define "main" }}
+
+{{ $state := .Title }}
+
+<h1>{{ $state }}</h1>
+
+<div class="table-wrapper">
+    <table class="js-datatable display">
+        <thead>
+            <tr>
+                <th>Commodity</th>
+                <th>Supply Quantity</th>
+                <th>Supply Price</th>
+                <th>Demand Quantity</th>
+                <th>Demand Price</th>
+                <th>Supply Quality</th>
+                <th>Demand Quality</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{ range $name, $commodity := hugo.Data.commodities }}
+
+                {{ $effect := index $commodity.effects $state }}
+
+                {{ with $effect }}
+                <tr>
+                    <td>
+                        <a href="{{ printf "/commodities/%s/" ($name | urlize) }}">
+                            {{ $name }}
+                        </a>
+                    </td>
+
+                    <td>{{ with .supply_quantity }}{{ . }}{{ else }}-{{ end }}</td>
+                    <td>{{ with .supply_price }}{{ . }}{{ else }}-{{ end }}</td>
+                    <td>{{ with .demand_quantity }}{{ . }}{{ else }}-{{ end }}</td>
+                    <td>{{ with .demand_price }}{{ . }}{{ else }}-{{ end }}</td>
+
+                    <td>
+                        {{ with .calculation_quality.supply }}
+                            {{ . }}
+                        {{ else }}
+                            -
+                        {{ end }}
+                    </td>
+
+                    <td>
+                        {{ with .calculation_quality.demand }}
+                            {{ . }}
+                        {{ else }}
+                            -
+                        {{ end }}
+                    </td>
+                </tr>
+                {{ end }}
+
+            {{ end }}
+        </tbody>
+    </table>
+</div>
+
+{{ end }}

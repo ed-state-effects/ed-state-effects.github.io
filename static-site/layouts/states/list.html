@@ -1,0 +1,15 @@
+{{ define "main" }}
+
+<h1>States</h1>
+
+<ul class="link-grid">
+    {{ range .RegularPages.ByTitle }}
+        <li>
+            <a href="{{ .RelPermalink }}">
+                {{ .Title }}
+            </a>
+        </li>
+    {{ end }}
+</ul>
+
+{{ end }}

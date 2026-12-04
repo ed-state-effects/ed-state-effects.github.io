@@ -1,0 +1,23 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+
+<input
+    type="search"
+    id="commodity-search"
+    class="commodity-search"
+    placeholder="Search commodities..."
+    autocomplete="off"
+>
+
+<p id="commodity-count" class="commodity-count"></p>
+
+<ul class="link-grid" id="commodity-list">
+    {{ range .RegularPages.ByTitle }}
+    <li data-name="{{ .Title | lower }}">
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+</ul>
+
+<p id="commodity-empty" hidden>No matching commodities found.</p>
+{{ end }}

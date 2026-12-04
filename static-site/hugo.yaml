@@ -1,0 +1,19 @@
+baseURL: https://example.com/
+title: State Effects
+
+locale: en-US
+
+disableKinds:
+  - taxonomy
+  - term
+  - sitemap
+  - rss
+
+module:
+  mounts:
+    - source: ../scraper/data
+      target: data
+
+caches:
+  images:
+    dir: :cacheDir/images
