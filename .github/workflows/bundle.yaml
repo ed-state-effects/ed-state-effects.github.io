@@ -98,7 +98,8 @@ jobs:
             --gc \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/" \
-            --cacheDir "${{ runner.temp }}/.cache/hugo"
+            --cacheDir "${{ runner.temp }}/.cache/hugo" \
+            --quiet
 
       - name: Cache save
         uses: actions/cache/save@v6
@@ -111,6 +112,7 @@ jobs:
         with:
           include-hidden-files: false
           path: static-site/public
+          retention-days: 1
 
 
   deploy:
